@@ -1,0 +1,6 @@
+{
+  "name": "Green Library",
+  "description": "차분한 서재 분위기 속에서 식물, 꽃, 테라리움의 도감과 관리 팁을 열람하고 사진을 공유하는 식물 애호가들의 커뮤니티 도서관",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
