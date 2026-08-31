@@ -74,7 +74,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   const [waterCycle, setWaterCycle] = useState('겉흙 2~3cm 마를 때');
   const [difficulty, setDifficulty] = useState<'쉬움' | '보통' | '어려움'>('보통');
   const [spaceType, setSpaceType] = useState<'서재 책상' | '거실 창가' | '베란다 정원' | '침실' | '식탁 위' | '오피스 테스크'>('서재 책상');
-  const [growthPeriod, setGrowthPeriod] = useState('6개월 동행 중');
+  const [growthPeriod] = useState('6개월 동행 중');
   const [careTipSnippet, setCareTipSnippet] = useState('');
   const [tagsInput, setTagsInput] = useState('서재식물, 반려식물, 초록기록');
   const [isDragging, setIsDragging] = useState(false);
@@ -167,50 +167,50 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#2c3e2d]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 md:p-6 font-serif">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#243026]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 md:p-6 font-serif">
       <div 
-        className="bg-[#f8f5f2] w-full max-w-3xl border border-[#2c3e2d] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-[#ffffff] w-full max-w-3xl border border-[#e5e2da] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-[#2c3e2d] text-[#f8f5f2] px-6 py-4 flex items-center justify-between border-b border-[#2c3e2d]">
+        <div className="bg-[#2c3e2d] text-[#ffffff] px-6 py-4 flex items-center justify-between border-b border-[#2c3e2d]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-[#3d553e] border border-[#f8f5f2]/40 flex items-center justify-center text-[#f8f5f2]">
+            <div className="w-8 h-8 bg-[#3d553e] border border-[#ffffff]/30 flex items-center justify-center text-[#ffffff] rounded-xs">
               <Leaf className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-lg font-light tracking-tight text-[#f8f5f2]">
+              <h3 className="text-lg font-light tracking-tight text-[#ffffff]">
                 New Catalog Entry (식물 사진 & 서재 기록 등록)
               </h3>
-              <p className="text-xs text-[#f8f5f2]/75">
+              <p className="text-xs text-[#ffffff]/80">
                 그린 라이브러리 서가에 당신의 식물 사진과 돌봄 이야기를 보관합니다.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#f8f5f2]/80 hover:text-[#f8f5f2] hover:bg-[#3d553e] transition-colors"
+            className="p-1.5 text-[#ffffff]/80 hover:text-[#ffffff] hover:bg-[#3d553e] transition-colors rounded-xs"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="overflow-y-auto p-6 space-y-6 flex-1 text-sm text-[#2c3e2d]">
+        <form onSubmit={handleSubmit} className="overflow-y-auto p-6 space-y-6 flex-1 text-sm text-[#243026]">
           
           {/* Category selection */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider mb-2 text-[#243026]">
               서가 분류 선택 *
             </label>
             <div className="grid grid-cols-3 gap-3">
               <button
                 type="button"
                 onClick={() => setCategory('plant')}
-                className={`py-2.5 px-3 border text-xs font-serif flex items-center justify-center gap-2 transition-all ${
+                className={`py-2.5 px-3 border text-xs flex items-center justify-center gap-2 transition-all rounded-xs ${
                   category === 'plant'
-                    ? 'bg-[#2c3e2d] text-[#f8f5f2] border-[#2c3e2d]'
-                    : 'bg-[#e8e4de] text-[#2c3e2d] border-[#2c3e2d] hover:bg-[#f1ede8]'
+                    ? 'bg-[#2c3e2d] text-[#ffffff] border-[#2c3e2d]'
+                    : 'bg-[#faf9f6] text-[#556057] border-[#e5e2da] hover:border-[#2c3e2d] hover:text-[#243026]'
                 }`}
               >
                 <Leaf className="w-4 h-4" />
@@ -220,10 +220,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={() => setCategory('flower')}
-                className={`py-2.5 px-3 border text-xs font-serif flex items-center justify-center gap-2 transition-all ${
+                className={`py-2.5 px-3 border text-xs flex items-center justify-center gap-2 transition-all rounded-xs ${
                   category === 'flower'
-                    ? 'bg-[#2c3e2d] text-[#f8f5f2] border-[#2c3e2d]'
-                    : 'bg-[#e8e4de] text-[#2c3e2d] border-[#2c3e2d] hover:bg-[#f1ede8]'
+                    ? 'bg-[#2c3e2d] text-[#ffffff] border-[#2c3e2d]'
+                    : 'bg-[#faf9f6] text-[#556057] border-[#e5e2da] hover:border-[#2c3e2d] hover:text-[#243026]'
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
@@ -233,10 +233,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <button
                 type="button"
                 onClick={() => setCategory('terrarium')}
-                className={`py-2.5 px-3 border text-xs font-serif flex items-center justify-center gap-2 transition-all ${
+                className={`py-2.5 px-3 border text-xs flex items-center justify-center gap-2 transition-all rounded-xs ${
                   category === 'terrarium'
-                    ? 'bg-[#2c3e2d] text-[#f8f5f2] border-[#2c3e2d]'
-                    : 'bg-[#e8e4de] text-[#2c3e2d] border-[#2c3e2d] hover:bg-[#f1ede8]'
+                    ? 'bg-[#2c3e2d] text-[#ffffff] border-[#2c3e2d]'
+                    : 'bg-[#faf9f6] text-[#556057] border-[#e5e2da] hover:border-[#2c3e2d] hover:text-[#243026]'
                 }`}
               >
                 <Droplets className="w-4 h-4" />
@@ -247,7 +247,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
           {/* Photo Upload & Presets */}
           <div className="space-y-3">
-            <label className="block text-xs font-bold uppercase tracking-wider">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#243026]">
               사진 등록 (드래그 & 드롭 또는 추천 프리셋 선택) *
             </label>
 
@@ -259,8 +259,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               onClick={() => fileInputRef.current?.click()}
               className={`border border-dashed p-4 flex flex-col md:flex-row items-center gap-4 cursor-pointer transition-all ${
                 isDragging
-                  ? 'border-[#2c3e2d] bg-[#e8e4de]'
-                  : 'border-[#2c3e2d] bg-[#f1ede8] hover:bg-[#e8e4de]'
+                  ? 'border-[#2c3e2d] bg-[#faf9f6]'
+                  : 'border-[#e5e2da] bg-[#faf9f6] hover:border-[#2c3e2d]'
               }`}
             >
               <input
@@ -275,20 +275,20 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 }}
               />
 
-              <div className="w-24 h-20 bg-white overflow-hidden shrink-0 border border-[#2c3e2d] flex items-center justify-center relative">
+              <div className="w-24 h-20 bg-white overflow-hidden shrink-0 border border-[#e5e2da] flex items-center justify-center relative">
                 {imageUrl ? (
                   <img src={imageUrl} alt="Preview" className="w-full h-full object-cover" />
                 ) : (
-                  <ImageIcon className="w-8 h-8 opacity-40 text-[#2c3e2d]" />
+                  <ImageIcon className="w-8 h-8 text-[#788279]" />
                 )}
               </div>
 
               <div className="text-center md:text-left text-xs space-y-1">
-                <p className="font-bold text-[#2c3e2d] flex items-center justify-center md:justify-start gap-1">
-                  <Upload className="w-3.5 h-3.5" />
+                <p className="font-bold text-[#243026] flex items-center justify-center md:justify-start gap-1">
+                  <Upload className="w-3.5 h-3.5 text-[#2c3e2d]" />
                   <span>내 기기에서 사진 파일 업로드</span>
                 </p>
-                <p className="text-[11px] opacity-70">
+                <p className="text-[11px] text-[#788279]">
                   JPG, PNG 이미지를 드래그하거나 클릭하여 선택하세요.
                 </p>
               </div>
@@ -296,7 +296,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
             {/* Presets */}
             <div>
-              <span className="text-[11px] opacity-70 block mb-1.5 uppercase tracking-wider">
+              <span className="text-[11px] text-[#788279] block mb-1.5 uppercase tracking-wider">
                 또는 라이브러리 추천 테마 사진 선택:
               </span>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -308,12 +308,12 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       setPlantName(preset.plantName);
                       setCategory(preset.category);
                     }}
-                    className={`cursor-pointer border overflow-hidden p-1 bg-[#f8f5f2] transition-all text-center ${
-                      imageUrl === preset.url ? 'border-[#2c3e2d] bg-[#e8e4de] ring-1 ring-[#2c3e2d]' : 'border-[#2c3e2d]/50 hover:border-[#2c3e2d]'
+                    className={`cursor-pointer border overflow-hidden p-1 bg-[#ffffff] transition-all text-center ${
+                      imageUrl === preset.url ? 'border-[#2c3e2d] bg-[#faf9f6] ring-1 ring-[#2c3e2d]' : 'border-[#e5e2da] hover:border-[#2c3e2d]'
                     }`}
                   >
-                    <img src={preset.url} alt={preset.label} className="w-full h-12 object-cover border border-[#2c3e2d]/30" />
-                    <span className="text-[10px] block mt-1 truncate">
+                    <img src={preset.url} alt={preset.label} className="w-full h-12 object-cover border border-[#e5e2da]" />
+                    <span className="text-[10px] text-[#556057] block mt-1 truncate">
                       {preset.label}
                     </span>
                   </div>
@@ -325,7 +325,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           {/* Plant Name & Title */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-bold mb-1 uppercase tracking-wider text-[#243026]">
                 식물 / 테라리움 / 꽃 이름 *
               </label>
               <input
@@ -333,13 +333,13 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 value={plantName}
                 onChange={(e) => setPlantName(e.target.value)}
                 placeholder="예: 몬스테라 델리시오사, 비단이끼 테라리움"
-                className="w-full px-3.5 py-2 text-xs bg-[#e8e4de] border border-[#2c3e2d] text-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2]"
+                className="w-full px-3.5 py-2 text-xs bg-[#ffffff] border border-[#e5e2da] text-[#243026] placeholder-[#909891] focus:outline-none focus:border-[#2c3e2d]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold mb-1 uppercase tracking-wider">
+              <label className="block text-xs font-bold mb-1 uppercase tracking-wider text-[#243026]">
                 학명 또는 영문명 (선택)
               </label>
               <input
@@ -347,13 +347,13 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 value={scientificName}
                 onChange={(e) => setScientificName(e.target.value)}
                 placeholder="예: Monstera deliciosa, Moss Vivarium"
-                className="w-full px-3.5 py-2 text-xs bg-[#e8e4de] border border-[#2c3e2d] text-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2] italic"
+                className="w-full px-3.5 py-2 text-xs bg-[#ffffff] border border-[#e5e2da] text-[#243026] placeholder-[#909891] focus:outline-none focus:border-[#2c3e2d] italic"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-bold mb-1 uppercase tracking-wider text-[#243026]">
               기록 제목 *
             </label>
             <input
@@ -361,25 +361,25 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="예: 서재 원목 책상 위 1년간 자리잡은 밀폐형 테라리움"
-              className="w-full px-3.5 py-2 text-xs bg-[#e8e4de] border border-[#2c3e2d] text-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2]"
+              className="w-full px-3.5 py-2 text-xs bg-[#ffffff] border border-[#e5e2da] text-[#243026] placeholder-[#909891] focus:outline-none focus:border-[#2c3e2d]"
               required
             />
           </div>
 
           {/* Care Specs 4-Columns */}
-          <div className="bg-[#e8e4de] p-4 border border-[#2c3e2d] space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-              <Sun className="w-3.5 h-3.5" />
+          <div className="bg-[#faf9f6] p-4 border border-[#e5e2da] space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-[#243026]">
+              <Sun className="w-3.5 h-3.5 text-[#2c3e2d]" />
               <span>도서관 돌봄 규격 (Care Specifications)</span>
             </h4>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <label className="block text-[11px] opacity-70 mb-1">일조 환경</label>
+                <label className="block text-[11px] text-[#788279] mb-1">일조 환경</label>
                 <select
                   value={sunlightLevel}
                   onChange={(e) => setSunlightLevel(e.target.value as any)}
-                  className="w-full p-2 bg-[#f8f5f2] border border-[#2c3e2d] text-xs text-[#2c3e2d] focus:outline-none"
+                  className="w-full p-2 bg-[#ffffff] border border-[#e5e2da] text-xs text-[#243026] focus:outline-none focus:border-[#2c3e2d]"
                 >
                   <option value="직사광선">직사광선</option>
                   <option value="양지">양지 (밝은 창가)</option>
@@ -390,22 +390,22 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] opacity-70 mb-1">물주기 주기</label>
+                <label className="block text-[11px] text-[#788279] mb-1">물주기 주기</label>
                 <input
                   type="text"
                   value={waterCycle}
                   onChange={(e) => setWaterCycle(e.target.value)}
                   placeholder="예: 겉흙 마를 때, 1주 1회"
-                  className="w-full p-2 bg-[#f8f5f2] border border-[#2c3e2d] text-xs text-[#2c3e2d] focus:outline-none"
+                  className="w-full p-2 bg-[#ffffff] border border-[#e5e2da] text-xs text-[#243026] focus:outline-none focus:border-[#2c3e2d]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] opacity-70 mb-1">돌봄 난이도</label>
+                <label className="block text-[11px] text-[#788279] mb-1">돌봄 난이도</label>
                 <select
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value as any)}
-                  className="w-full p-2 bg-[#f8f5f2] border border-[#2c3e2d] text-xs text-[#2c3e2d] focus:outline-none"
+                  className="w-full p-2 bg-[#ffffff] border border-[#e5e2da] text-xs text-[#243026] focus:outline-none focus:border-[#2c3e2d]"
                 >
                   <option value="쉬움">쉬움</option>
                   <option value="보통">보통</option>
@@ -414,11 +414,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] opacity-70 mb-1">식재 공간</label>
+                <label className="block text-[11px] text-[#788279] mb-1">식재 공간</label>
                 <select
                   value={spaceType}
                   onChange={(e) => setSpaceType(e.target.value as any)}
-                  className="w-full p-2 bg-[#f8f5f2] border border-[#2c3e2d] text-xs text-[#2c3e2d] focus:outline-none"
+                  className="w-full p-2 bg-[#ffffff] border border-[#e5e2da] text-xs text-[#243026] focus:outline-none focus:border-[#2c3e2d]"
                 >
                   <option value="서재 책상">서재 책상</option>
                   <option value="거실 창가">거실 창가</option>
@@ -433,7 +433,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
           {/* Story & Content */}
           <div>
-            <label className="block text-xs font-bold mb-1 uppercase tracking-wider">
+            <label className="block text-xs font-bold mb-1 uppercase tracking-wider text-[#243026]">
               식물 돌봄 이야기 & 동행 기록 *
             </label>
             <textarea
@@ -441,7 +441,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="이 식물/꽃/테라리움을 어떻게 가꾸고 계신가요? 배치한 공간의 분위기, 물주는 방식, 겪었던 시행착오 등을 서재의 다른 이웃들과 나눠주세요."
-              className="w-full p-3 text-xs bg-[#e8e4de] border border-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2] text-[#2c3e2d] leading-relaxed"
+              className="w-full p-3 text-xs bg-[#ffffff] border border-[#e5e2da] focus:outline-none focus:border-[#2c3e2d] text-[#243026] placeholder-[#909891] leading-relaxed"
               required
             />
           </div>
@@ -449,8 +449,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           {/* Librarian Tip & Tags */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold mb-1 uppercase tracking-wider flex items-center gap-1">
-                <Lightbulb className="w-3.5 h-3.5" />
+              <label className="block text-xs font-bold mb-1 uppercase tracking-wider flex items-center gap-1 text-[#243026]">
+                <Lightbulb className="w-3.5 h-3.5 text-[#2c3e2d]" />
                 <span>나만의 꿀팁 메모 (사서의 한마디)</span>
               </label>
               <input
@@ -458,13 +458,13 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 value={careTipSnippet}
                 onChange={(e) => setCareTipSnippet(e.target.value)}
                 placeholder="예: 뚜껑을 주 1회 열어 환기해주면 곰팡이가 생기지 않습니다."
-                className="w-full px-3.5 py-2 text-xs bg-[#e8e4de] border border-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2] text-[#2c3e2d]"
+                className="w-full px-3.5 py-2 text-xs bg-[#ffffff] border border-[#e5e2da] focus:outline-none focus:border-[#2c3e2d] text-[#243026] placeholder-[#909891]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold mb-1 uppercase tracking-wider flex items-center gap-1">
-                <Tag className="w-3.5 h-3.5" />
+              <label className="block text-xs font-bold mb-1 uppercase tracking-wider flex items-center gap-1 text-[#243026]">
+                <Tag className="w-3.5 h-3.5 text-[#2c3e2d]" />
                 <span>키워드 태그 (쉼표로 구분)</span>
               </label>
               <input
@@ -472,23 +472,23 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 value={tagsInput}
                 onChange={(e) => setTagsInput(e.target.value)}
                 placeholder="예: 반음지추천, 이끼케어, 토분식재"
-                className="w-full px-3.5 py-2 text-xs bg-[#e8e4de] border border-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2] text-[#2c3e2d]"
+                className="w-full px-3.5 py-2 text-xs bg-[#ffffff] border border-[#e5e2da] focus:outline-none focus:border-[#2c3e2d] text-[#243026] placeholder-[#909891]"
               />
             </div>
           </div>
 
           {/* Footer Submit */}
-          <div className="pt-4 border-t border-[#2c3e2d]/30 flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#e5e2da] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-[#2c3e2d] text-xs font-serif text-[#2c3e2d] hover:bg-[#e8e4de] transition-colors"
+              className="px-4 py-2 border border-[#e5e2da] text-xs text-[#556057] hover:border-[#2c3e2d] hover:text-[#243026] transition-colors rounded-xs"
             >
               취소
             </button>
             <button
               type="submit"
-              className="px-6 py-2 bg-[#2c3e2d] hover:bg-[#3d553e] text-[#f8f5f2] border border-[#2c3e2d] text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
+              className="px-6 py-2 bg-[#2c3e2d] hover:bg-[#3d553e] text-[#ffffff] border border-[#2c3e2d] text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs rounded-xs"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>도서관 서가에 기록 등록</span>

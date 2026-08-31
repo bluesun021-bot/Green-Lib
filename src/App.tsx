@@ -158,7 +158,7 @@ export default function App() {
   const bookmarkedPosts = posts.filter(p => p.bookmarkedByMe);
 
   return (
-    <div className="min-h-screen bg-[#F8F6F0] text-[#2C2722] flex flex-col font-sans selection:bg-[#4E6E58] selection:text-white">
+    <div className="min-h-screen bg-[#faf9f6] text-[#243026] flex flex-col font-serif selection:bg-[#2c3e2d] selection:text-white">
       {/* Top Header */}
       <Header
         activeTab={activeTab}
@@ -213,17 +213,17 @@ export default function App() {
         <button
           id="floating-ai-librarian-btn"
           onClick={() => setIsLibrarianOpen(true)}
-          className="group flex items-center gap-2.5 px-4 py-3 bg-[#243328] hover:bg-[#2F4435] text-white rounded-full shadow-xl border border-[#445E4C] transition-all hover:scale-105 active:scale-95"
+          className="group flex items-center gap-2.5 px-4 py-2.5 bg-[#ffffff] hover:bg-[#2c3e2d] text-[#2c3e2d] hover:text-[#ffffff] rounded-full shadow-md border border-[#2c3e2d] transition-all hover:scale-105 active:scale-95"
         >
-          <div className="w-6 h-6 rounded-full bg-[#3D5B45] flex items-center justify-center text-[#97D4A2]">
+          <div className="w-6 h-6 rounded-full bg-[#2c3e2d] group-hover:bg-[#ffffff] text-[#ffffff] group-hover:text-[#2c3e2d] flex items-center justify-center transition-colors">
             <Sprout className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-library-serif font-semibold pr-1">
+          <span className="text-xs font-serif font-semibold pr-1">
             사서에게 식물 질문하기
           </span>
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#89BA91] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#89BA91]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2c3e2d] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2c3e2d]"></span>
           </span>
         </button>
       </div>
@@ -252,22 +252,22 @@ export default function App() {
       />
 
       {/* Library Footer */}
-      <footer className="bg-[#241E1A] text-[#C7BDAE] border-t border-[#3A3026] py-10 mt-16">
+      <footer className="bg-[#ffffff] text-[#556057] border-t border-[#e2ded5] py-10 mt-16 font-serif">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           
           <div className="space-y-2 md:col-span-2">
-            <div className="flex items-center gap-2 text-[#FAF7F0] font-library-serif text-lg font-bold">
-              <Sprout className="w-5 h-5 text-[#89BA91]" />
+            <div className="flex items-center gap-2 text-[#243026] text-lg font-bold">
+              <Sprout className="w-5 h-5 text-[#2c3e2d]" />
               <span>Green Library (그린 라이브러리)</span>
             </div>
-            <p className="text-[#A89F93] leading-relaxed font-library-serif max-w-md">
+            <p className="text-[#68736a] leading-relaxed max-w-md">
               식물과 꽃, 테라리움의 아름다움을 서재의 고요함 속에 기록하고 나누는 식물 애호가들의 커뮤니티 도서관입니다. 자연과 더불어 머무는 당신의 공간을 응원합니다.
             </p>
           </div>
 
           <div className="space-y-2">
-            <h4 className="font-library-serif font-bold text-[#EFEBE1] text-sm">열람실 안내</h4>
-            <ul className="space-y-1.5 text-[#A89F93]">
+            <h4 className="font-bold text-[#243026] text-sm">열람실 안내</h4>
+            <ul className="space-y-1.5 text-[#68736a]">
               <li>제1열람실: 열대 관엽 및 공기정화 서가</li>
               <li>제2열람실: 사계절 플로럴 & 절화 컬렉션</li>
               <li>제3열람실: 밀폐형 비바리움 & 글라스 생태</li>
@@ -276,11 +276,11 @@ export default function App() {
           </div>
 
           <div className="space-y-2">
-            <h4 className="font-library-serif font-bold text-[#EFEBE1] text-sm">서재 이용 수칙</h4>
-            <p className="text-[#A89F93] leading-relaxed font-library-serif">
+            <h4 className="font-bold text-[#243026] text-sm">서재 이용 수칙</h4>
+            <p className="text-[#68736a] leading-relaxed">
               직접 가꾼 식물과 테라리움의 진솔한 사진을 공유해 주세요. 사서와 회원들의 따뜻한 조언으로 초록빛 서재를 풍성하게 채워갑니다.
             </p>
-            <p className="text-[11px] text-[#7A7065] pt-2">
+            <p className="text-[11px] text-[#909891] pt-2">
               © 2026 Green Library. All rights reserved.
             </p>
           </div>

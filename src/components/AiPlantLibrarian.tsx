@@ -75,50 +75,50 @@ export const AiPlantLibrarian: React.FC<AiPlantLibrarianProps> = ({ isOpen, onCl
 
   return (
     <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#2c3e2d]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 font-serif"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#243026]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 font-serif"
       onClick={onClose}
     >
       <div 
-        className="bg-[#f8f5f2] w-full max-w-2xl border border-[#2c3e2d] shadow-2xl overflow-hidden flex flex-col h-[600px] max-h-[90vh]"
+        className="bg-[#ffffff] w-full max-w-2xl border border-[#e5e2da] shadow-2xl overflow-hidden flex flex-col h-[600px] max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="bg-[#2c3e2d] text-[#f8f5f2] px-5 py-3.5 flex items-center justify-between border-b border-[#2c3e2d]">
+        <div className="bg-[#2c3e2d] text-[#ffffff] px-5 py-3.5 flex items-center justify-between border-b border-[#2c3e2d]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-[#3d553e] border border-[#f8f5f2]/40 flex items-center justify-center text-[#f8f5f2]">
+            <div className="w-8 h-8 bg-[#3d553e] border border-[#ffffff]/30 flex items-center justify-center text-[#ffffff] rounded-xs">
               <Sprout className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-base font-light tracking-tight text-[#f8f5f2]">
+              <h3 className="text-base font-light tracking-tight text-[#ffffff]">
                 Librarian Consultation Desk (도서관 식물 사서 상담실)
               </h3>
-              <p className="text-[11px] text-[#f8f5f2]/75 uppercase tracking-widest">
+              <p className="text-[11px] text-[#ffffff]/80 uppercase tracking-widest">
                 Green Library AI Botanical Advisor
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 text-[#f8f5f2]/80 hover:text-[#f8f5f2] hover:bg-[#3d553e]">
+          <button onClick={onClose} className="p-1 text-[#ffffff]/80 hover:text-[#ffffff] hover:bg-[#3d553e] rounded-xs">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Message Area */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#f8f5f2] text-xs">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#faf9f6] text-xs">
           {messages.map((m, idx) => (
             <div
               key={idx}
               className={`flex gap-2.5 ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {m.sender === 'ai' && (
-                <div className="w-7 h-7 bg-[#2c3e2d] text-[#f8f5f2] flex items-center justify-center shrink-0 mt-0.5 border border-[#2c3e2d]">
+                <div className="w-7 h-7 bg-[#2c3e2d] text-[#ffffff] flex items-center justify-center shrink-0 mt-0.5 border border-[#2c3e2d] rounded-xs">
                   <Bot className="w-4 h-4" />
                 </div>
               )}
               <div
                 className={`p-3.5 max-w-[82%] leading-relaxed ${
                   m.sender === 'user'
-                    ? 'bg-[#2c3e2d] text-[#f8f5f2] border border-[#2c3e2d]'
-                    : 'bg-[#e8e4de] text-[#2c3e2d] border border-[#2c3e2d] whitespace-pre-line'
+                    ? 'bg-[#2c3e2d] text-[#ffffff] border border-[#2c3e2d]'
+                    : 'bg-[#ffffff] text-[#243026] border border-[#e5e2da] whitespace-pre-line shadow-xs'
                 }`}
               >
                 {m.text}
@@ -127,7 +127,7 @@ export const AiPlantLibrarian: React.FC<AiPlantLibrarianProps> = ({ isOpen, onCl
           ))}
 
           {isTyping && (
-            <div className="flex items-center gap-2 text-[#2c3e2d] text-xs pl-9 opacity-70">
+            <div className="flex items-center gap-2 text-[#788279] text-xs pl-9">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2c3e2d] animate-ping"></span>
               <span>사서가 서가 기록을 열람하며 답변을 작성 중입니다...</span>
             </div>
@@ -135,12 +135,12 @@ export const AiPlantLibrarian: React.FC<AiPlantLibrarianProps> = ({ isOpen, onCl
         </div>
 
         {/* Quick Suggestion Chips */}
-        <div className="p-2.5 bg-[#e8e4de] border-t border-[#2c3e2d] overflow-x-auto no-scrollbar flex gap-2">
+        <div className="p-2.5 bg-[#ffffff] border-t border-[#e5e2da] overflow-x-auto no-scrollbar flex gap-2">
           {PRESET_QUESTIONS.map((q, idx) => (
             <button
               key={idx}
               onClick={() => handleSend(q)}
-              className="px-2.5 py-1 bg-[#f8f5f2] border border-[#2c3e2d] text-[11px] text-[#2c3e2d] hover:bg-[#f1ede8] transition-colors whitespace-nowrap"
+              className="px-2.5 py-1 bg-[#faf9f6] border border-[#e5e2da] text-[11px] text-[#556057] hover:border-[#2c3e2d] hover:text-[#243026] transition-colors whitespace-nowrap rounded-xs"
             >
               {q}
             </button>
@@ -153,19 +153,19 @@ export const AiPlantLibrarian: React.FC<AiPlantLibrarianProps> = ({ isOpen, onCl
             e.preventDefault();
             handleSend();
           }}
-          className="p-3 bg-[#f8f5f2] border-t border-[#2c3e2d] flex gap-2"
+          className="p-3 bg-[#ffffff] border-t border-[#e5e2da] flex gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="식물, 꽃, 테라리움 관리법에 대해 사서에게 질문하세요..."
-            className="flex-1 px-3.5 py-2 text-xs bg-[#e8e4de] border border-[#2c3e2d] focus:outline-none focus:bg-[#f8f5f2] text-[#2c3e2d] placeholder-[#2c3e2d]/50"
+            className="flex-1 px-3.5 py-2 text-xs bg-[#ffffff] border border-[#e5e2da] focus:outline-none focus:border-[#2c3e2d] text-[#243026] placeholder-[#909891]"
           />
           <button
             type="submit"
             disabled={!input.trim()}
-            className="px-4 py-2 bg-[#2c3e2d] hover:bg-[#3d553e] disabled:opacity-50 text-[#f8f5f2] border border-[#2c3e2d] text-xs font-bold flex items-center gap-1 transition-all"
+            className="px-4 py-2 bg-[#2c3e2d] hover:bg-[#3d553e] disabled:opacity-50 text-[#ffffff] border border-[#2c3e2d] text-xs font-bold flex items-center gap-1 transition-all rounded-xs"
           >
             <Send className="w-3.5 h-3.5" />
             <span>질문</span>
